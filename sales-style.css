@@ -1,0 +1,121 @@
+/* 
+    NEXUS CRM - Sales Management Styling
+*/
+
+/* Payment Tracking Cards */
+.payment-section {
+    margin-bottom: 40px;
+}
+
+.payment-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.payment-card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    transition: var(--transition-smooth);
+}
+
+.payment-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(15, 23, 42, 0.1), var(--glow-blue);
+    border-color: var(--accent-blue);
+}
+
+.payment-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+.payment-card.paid .payment-icon { background: rgba(34, 197, 94, 0.1); color: var(--accent-green); }
+.payment-card.pending .payment-icon { background: rgba(245, 158, 11, 0.1); color: var(--accent-yellow); }
+.payment-card.overdue .payment-icon { background: rgba(239, 68, 68, 0.1); color: var(--accent-red); }
+
+.payment-info {
+    flex: 1;
+}
+
+.payment-info h4 {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-bottom: 5px;
+}
+
+/* Progress Bars */
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background: var(--bg-primary);
+    border-radius: 10px;
+    margin-top: 10px;
+    overflow: hidden;
+}
+
+.light-theme .progress-bar {
+    background: var(--bg-accent);
+}
+
+.progress {
+    height: 100%;
+    border-radius: 10px;
+    transition: width 1s ease-in-out;
+}
+
+.paid .progress { background: var(--accent-green); box-shadow: 0 0 10px var(--accent-green); }
+.pending .progress { background: var(--accent-yellow); box-shadow: 0 0 10px var(--accent-yellow); }
+.overdue .progress { background: var(--accent-red); box-shadow: 0 0 10px var(--accent-red); }
+
+/* Sales Pipeline Cards */
+.deal-amount {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--accent-blue);
+    margin-bottom: 10px;
+    display: block;
+}
+
+.deal-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--glass-border);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+/* Target Section Info */
+.target-info {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.target-info p {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-bottom: 10px;
+}
+
+/* Animation for numbers */
+@keyframes counter {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.stat-value {
+    animation: counter 0.8s ease-out;
+}

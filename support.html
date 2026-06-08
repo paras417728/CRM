@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus CRM | Support Tickets</title>
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="customers-style.css">
+    <link rel="stylesheet" href="leads-style.css">
+    <link rel="stylesheet" href="support-style.css">
+</head>
+
+<body class="dark-theme">
+    <div id="loader" class="loader-wrapper">
+        <div class="loader"></div>
+        <p>Loading Support Console...</p>
+    </div>
+
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-layer-group"></i>
+                    <span>NexusCRM</span>
+                </div>
+                <button id="sidebar-toggle" class="sidebar-collapse-btn">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="index.html"><i class="fas fa-th-large"></i><span>Dashboard</span></a></li>
+                    <li><a href="customers.html"><i class="fas fa-users"></i><span>Customers</span></a></li>
+                    <li><a href="leads.html"><i class="fas fa-user-plus"></i><span>Leads</span></a></li>
+                    <li><a href="sales.html"><i class="fas fa-chart-line"></i><span>Sales</span></a></li>
+                    <li class="active"><a href="support.html"><i class="fas fa-ticket-alt"></i><span>Support
+                                Tickets</span></a></li>
+                    <li><a href="analytics.html"><i class="fas fa-pie-chart"></i><span>Analytics</span></a></li>
+                    <li class="nav-divider"></li>
+                    <li><a href="settings.html"><i class="fas fa-cog"></i><span>Settings</span></a></li>
+                    <li class="logout"><a href="auth.html"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Nav -->
+            <header class="top-nav">
+                <button id="mobile-menu-btn" class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="ticket-search" placeholder="Search tickets or subjects...">
+                </div>
+                <div class="top-nav-right">
+                    <button class="btn-primary glow btn-premium-add" id="create-ticket-btn">
+                        <i class="fas fa-plus"></i>
+                        <span>Create Ticket</span>
+                    </button>
+                    <button class="theme-toggle" id="theme-toggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <div class="notification-wrapper">
+                        <button class="notif-btn" id="notif-btn">
+                            <i class="fas fa-bell"></i>
+                            <span class="notif-badge" id="notif-badge">0</span>
+                        </button>
+                        <div class="notif-dropdown" id="notif-dropdown">
+                            <div class="notif-header">
+                                <h3>Notifications</h3>
+                                <button class="mark-all-btn" id="mark-all-read">Mark all as read</button>
+                            </div>
+                            <div class="notif-list" id="notif-list">
+                                <!-- JS Populated -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="date-time" id="date-time"></div>
+                    <div class="user-profile">
+                        <img src="https://ui-avatars.com/api/?name=Alex+Rivera&background=3b82f6&color=fff"
+                            alt="User Avatar" class="avatar">
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Body -->
+            <section class="dashboard-body">
+                <div class="page-header">
+                    <h1>Support Tickets</h1>
+                    <div class="view-switch">
+                        <button class="btn-sm active" id="view-kanban">Pipeline</button>
+                        <button class="btn-sm" id="view-table">Table</button>
+                    </div>
+                </div>
+
+                <!-- Ticket Overview KPIs -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon tickets"><i class="fas fa-ticket-alt"></i></div>
+                        <div class="stat-details">
+                            <h3>Total Tickets</h3>
+                            <div class="stat-value">1,452</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon open"><i class="fas fa-folder-open"></i></div>
+                        <div class="stat-details">
+                            <h3>Open</h3>
+                            <div class="stat-value">24</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon resolved"><i class="fas fa-check-circle"></i></div>
+                        <div class="stat-details">
+                            <h3>Resolved</h3>
+                            <div class="stat-value">1,385</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon priority"><i class="fas fa-exclamation-circle"></i></div>
+                        <div class="stat-details">
+                            <h3>High Priority</h3>
+                            <div class="stat-value">8</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ticket Kanban Board -->
+                <div class="kanban-board" id="ticket-kanban">
+                    <div class="kanban-column" data-status="new">
+                        <div class="column-header">
+                            <h3>New <span class="count">3</span></h3>
+                        </div>
+                        <div class="kanban-cards" id="new-tickets"></div>
+                    </div>
+                    <div class="kanban-column" data-status="open">
+                        <div class="column-header">
+                            <h3>Open <span class="count">2</span></h3>
+                        </div>
+                        <div class="kanban-cards" id="open-tickets"></div>
+                    </div>
+                    <div class="kanban-column" data-status="in-progress">
+                        <div class="column-header">
+                            <h3>In Progress <span class="count">2</span></h3>
+                        </div>
+                        <div class="kanban-cards" id="progress-tickets"></div>
+                    </div>
+                    <div class="kanban-column" data-status="resolved">
+                        <div class="column-header">
+                            <h3>Resolved <span class="count">1</span></h3>
+                        </div>
+                        <div class="kanban-cards" id="resolved-tickets"></div>
+                    </div>
+                </div>
+
+                <!-- Support Analytics Dashboard -->
+                <div class="charts-grid">
+                    <div class="chart-container large">
+                        <div class="chart-header">
+                            <h3>Resolution Trends</h3>
+                        </div>
+                        <canvas id="resolutionChart"></canvas>
+                    </div>
+                    <div class="chart-container small">
+                        <div class="chart-header">
+                            <h3>CSAT Score</h3>
+                        </div>
+                        <div class="csat-container">
+                            <div class="csat-meter">
+                                <div class="meter-value">4.8</div>
+                                <p>CSAT Score</p>
+                            </div>
+                            <canvas id="csatChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Activity Timeline -->
+                <div class="timeline-container">
+                    <div class="container-header">
+                        <h3>Support Activity Feed</h3>
+                    </div>
+                    <div class="timeline" id="support-activity">
+                        <!-- JS Populated -->
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Create Ticket Modal -->
+    <div class="modal-overlay" id="create-ticket-modal">
+        <div class="modal-content glass">
+            <div class="modal-header">
+                <h2>Raise Support Ticket</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="create-ticket-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Customer Name</label>
+                        <input type="text" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select>
+                            <option value="technical">Technical Issue</option>
+                            <option value="billing">Billing Query</option>
+                            <option value="feature">Feature Request</option>
+                        </select>
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Subject</label>
+                        <input type="text" placeholder="Briefly describe the issue" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Priority</label>
+                        <select>
+                            <option value="high">High</option>
+                            <option value="medium">Medium</option>
+                            <option value="low">Low</option>
+                        </select>
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Description</label>
+                        <textarea placeholder="Provide details..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary close-modal">Cancel</button>
+                    <button type="submit" class="btn-primary">Create Ticket</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Ticket Details Side Panel with Chat -->
+    <div class="side-panel-overlay" id="ticket-details-panel">
+        <div class="side-panel glass chat-panel">
+            <button class="close-panel"><i class="fas fa-times"></i></button>
+            <div class="panel-header">
+                <h2 id="ticket-id-display">#TK-4501</h2>
+                <span class="status-badge" id="ticket-status-display">Open</span>
+            </div>
+            <div class="chat-container">
+                <div class="chat-messages" id="chat-messages">
+                    <div class="message incoming">
+                        <div class="message-content">
+                            Hello, I'm having trouble accessing my dashboard after the latest update.
+                        </div>
+                        <span class="message-time">10:15 AM</span>
+                    </div>
+                    <div class="message outgoing">
+                        <div class="message-content">
+                            Hi Sarah! I'm sorry to hear that. Could you please try clearing your browser cache?
+                        </div>
+                        <span class="message-time">10:18 AM</span>
+                    </div>
+                </div>
+                <div class="chat-input-area">
+                    <input type="text" placeholder="Type your reply..." id="chat-input">
+                    <button id="send-chat"><i class="fas fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+    <script src="support-script.js"></script>
+</body>
+
+</html>

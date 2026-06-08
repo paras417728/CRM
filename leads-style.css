@@ -1,0 +1,167 @@
+/* 
+    NEXUS CRM - Leads Management & Kanban Styling
+*/
+
+.kanban-board {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 40px;
+    align-items: start;
+    min-height: 500px;
+}
+
+.kanban-column {
+    background: var(--bg-accent);
+    opacity: 0.8;
+    border-radius: 16px;
+    border: 1px solid var(--glass-border);
+    padding: 15px;
+    min-height: 200px;
+    transition: var(--transition-smooth);
+}
+
+.light-theme .kanban-column {
+    background: #f1f5f9;
+    opacity: 1;
+}
+
+.column-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.column-header h3 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.column-header .count {
+    background: var(--bg-accent);
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+.add-card {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.add-card:hover {
+    color: var(--accent-blue);
+}
+
+/* Kanban Card */
+.kanban-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    min-height: 100px;
+}
+
+.lead-card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    padding: 15px;
+    cursor: grab;
+    transition: var(--transition-smooth);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.lead-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent-blue);
+    box-shadow: 0 15px 30px rgba(15, 23, 42, 0.1), var(--glow-blue);
+}
+
+.lead-card:active {
+    cursor: grabbing;
+}
+
+.lead-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 10px;
+}
+
+.priority-badge {
+    font-size: 0.65rem;
+    padding: 2px 8px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+.priority-high { background: rgba(239, 68, 68, 0.1); color: var(--accent-red); }
+.priority-medium { background: rgba(245, 158, 11, 0.1); color: var(--accent-yellow); }
+.priority-low { background: rgba(16, 185, 129, 0.1); color: var(--accent-green); }
+
+.lead-card h4 {
+    font-size: 0.9rem;
+    margin-bottom: 5px;
+}
+
+.lead-card p {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+}
+
+.lead-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 10px;
+    border-top: 1px solid var(--glass-border);
+}
+
+.expected-value {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--accent-blue);
+}
+
+.assigned-small {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 1px solid var(--accent-blue);
+}
+
+/* Drag and Drop States */
+.lead-card.dragging {
+    opacity: 0.5;
+    transform: scale(0.95);
+}
+
+.kanban-cards.drag-over {
+    background: rgba(59, 130, 246, 0.05);
+    border-radius: 12px;
+}
+
+/* Analytics Chart Adjustments */
+.chart-container canvas {
+    max-height: 250px;
+}
+
+/* Responsive Kanban */
+@media (max-width: 600px) {
+    .kanban-board {
+        grid-template-columns: 1fr;
+    }
+}

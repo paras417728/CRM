@@ -1,0 +1,380 @@
+/* 
+    NEXUS CRM - Customers Management Styling
+*/
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.page-header h1 {
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+/* KPI Cards Extension */
+.stat-card.active-customers { --accent-color: var(--accent-green); }
+.stat-card.new-customers { --accent-color: var(--accent-purple); }
+.stat-card.retention { --accent-color: var(--accent-indigo); }
+
+/* Table Controls */
+.table-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    background: var(--bg-secondary);
+    padding: 15px 20px;
+    border-radius: 12px;
+    border: 1px solid var(--glass-border);
+}
+
+.filters {
+    display: flex;
+    gap: 15px;
+}
+
+.filters select {
+    background: var(--bg-primary);
+    border: 1px solid var(--glass-border);
+    color: var(--text-primary);
+    padding: 8px 15px;
+    border-radius: 8px;
+    outline: none;
+    cursor: pointer;
+}
+
+.pagination-info {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+/* Table Enhancements */
+.data-table thead th {
+    position: sticky;
+    top: 0;
+    background: var(--bg-secondary);
+    z-index: 10;
+}
+
+.customer-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.customer-info span:first-child {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.customer-info span:last-child {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.company-badge {
+    background: var(--bg-accent);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.light-theme .company-badge {
+    color: var(--accent-blue);
+    font-weight: 500;
+}
+
+.assigned-to {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.assigned-avatar {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+}
+
+.table-footer {
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    border-top: 1px solid var(--glass-border);
+}
+
+.pagination {
+    display: flex;
+    gap: 8px;
+}
+
+.page-btn {
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: var(--bg-primary);
+    border: 1px solid var(--glass-border);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.page-btn.active, .page-btn:hover {
+    background: var(--accent-blue);
+    color: white;
+    border-color: var(--accent-blue);
+}
+
+/* Modal Styling */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(8px);
+    display: none; /* JS Toggle */
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: 20px;
+}
+
+.light-theme .modal-overlay {
+    background: rgba(207, 236, 247, 0.4);
+}
+
+.modal-overlay.active {
+    display: flex;
+    animation: fadeIn 0.3s ease;
+}
+
+.modal-content {
+    background: var(--bg-secondary);
+    width: 100%;
+    max-width: 600px;
+    border-radius: 20px;
+    border: 1px solid var(--glass-border);
+    padding: 30px;
+    position: relative;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.close-modal {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-group.full-width {
+    grid-column: span 2;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+}
+
+.form-group input, .form-group select, .form-group textarea {
+    width: 100%;
+    background: var(--bg-primary);
+    border: 1px solid var(--glass-border);
+    color: var(--text-primary);
+    padding: 10px 15px;
+    border-radius: 8px;
+    outline: none;
+    transition: var(--transition-smooth);
+}
+
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: var(--accent-blue);
+    background: var(--bg-secondary);
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+}
+
+.light-theme .form-group input:focus, 
+.light-theme .form-group select:focus, 
+.light-theme .form-group textarea:focus {
+    background: var(--bg-accent);
+    box-shadow: 0 0 0 4px rgba(207, 236, 247, 0.5);
+}
+
+.form-group textarea {
+    height: 100px;
+    resize: none;
+}
+
+.modal-footer {
+    margin-top: 30px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+}
+
+/* Side Panel Styling */
+.side-panel-overlay {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    display: none;
+    z-index: 1000;
+}
+
+.side-panel-overlay.active {
+    display: block;
+}
+
+.side-panel {
+    position: fixed;
+    top: 0;
+    right: -450px;
+    width: 450px;
+    height: 100%;
+    background: var(--bg-secondary);
+    border-left: 1px solid var(--glass-border);
+    padding: 40px;
+    transition: var(--transition-smooth);
+    z-index: 1001;
+    overflow-y: auto;
+}
+
+.side-panel-overlay.active .side-panel {
+    right: 0;
+}
+
+.close-panel {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+.panel-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.profile-large {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: 3px solid var(--accent-blue);
+    margin-bottom: 15px;
+}
+
+.info-section, .activity-section {
+    margin-bottom: 35px;
+}
+
+.info-section h3, .activity-section h3 {
+    font-size: 1rem;
+    color: var(--text-primary);
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.info-section p {
+    margin-bottom: 12px;
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.info-section i {
+    color: var(--accent-blue);
+    width: 20px;
+}
+
+/* Mini Timeline */
+.mini-timeline {
+    padding-left: 15px;
+    border-left: 2px solid var(--glass-border);
+}
+
+.timeline-event {
+    position: relative;
+    padding-bottom: 25px;
+    padding-left: 25px;
+}
+
+.event-icon {
+    position: absolute;
+    left: -35px;
+    top: 0;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--bg-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    border: 2px solid var(--glass-border);
+}
+
+.event-icon.call { color: var(--accent-blue); border-color: var(--accent-blue); }
+.event-icon.email { color: var(--accent-purple); border-color: var(--accent-purple); }
+
+.event-details h4 {
+    font-size: 0.9rem;
+    margin-bottom: 2px;
+}
+
+.event-details p {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.event-details span {
+    font-size: 0.75rem;
+    color: var(--accent-blue);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .side-panel {
+        width: 100%;
+        right: -100%;
+    }
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}

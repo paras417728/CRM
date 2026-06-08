@@ -1,0 +1,236 @@
+/* 
+    NEXUS CRM - Business Intelligence & Analytics Styling
+*/
+
+.charts-grid-bi {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-bottom: 25px;
+}
+
+.chart-container-bi {
+    background: var(--bg-secondary);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 25px;
+    position: relative;
+    transition: var(--transition-smooth);
+    height: 400px;
+    /* Fixed height for consistent scaling */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    /* Ensures header and content are spaced */
+}
+
+.chart-container-bi canvas {
+    flex: 1;
+    width: 100% !important;
+}
+
+.chart-container-bi:hover {
+    border-color: var(--accent-blue);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.chart-container-bi.span-2 {
+    grid-column: span 2;
+}
+
+.chart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.chart-header h3 {
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.chart-actions {
+    display: flex;
+    gap: 15px;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.chart-actions i {
+    margin-right: 5px;
+}
+
+.chart-actions i.rev {
+    color: var(--accent-blue);
+}
+
+.chart-actions i.target {
+    color: var(--accent-purple);
+}
+
+/* Funnel Visualization */
+.funnel-viz {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 10px 0;
+}
+
+.funnel-step {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.funnel-step .label {
+    width: 80px;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.funnel-step .bar {
+    height: 35px;
+    background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    padding-left: 15px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: white;
+    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.2);
+    transition: width 1s ease-in-out;
+}
+
+/* Activity Heatmap Widened & Shortened */
+.activity-grid {
+    display: grid;
+    grid-template-columns: repeat(24, 25px);
+    /* More columns, smaller cells */
+    gap: 6px;
+    padding: 20px;
+    background: var(--bg-secondary);
+    border-radius: 16px;
+    justify-content: center;
+    align-content: center;
+    margin: auto;
+    width: fit-content;
+    border: 1px solid var(--glass-border);
+}
+
+.light-theme .activity-grid {
+    background: #f1f5f9;
+}
+
+.heatmap-cell {
+    width: 25px;
+    height: 25px;
+    border-radius: 4px;
+    background: var(--bg-primary);
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.light-theme .heatmap-cell {
+    background: var(--bg-accent);
+}
+
+.heatmap-cell:hover {
+    transform: scale(1.2);
+    z-index: 10;
+}
+
+.heatmap-cell.level-1 {
+    background: rgba(59, 130, 246, 0.2);
+}
+
+.heatmap-cell.level-2 {
+    background: rgba(59, 130, 246, 0.4);
+}
+
+.heatmap-cell.level-3 {
+    background: rgba(59, 130, 246, 0.7);
+}
+
+.heatmap-cell.level-4 {
+    background: var(--accent-blue);
+    box-shadow: 0 0 10px var(--accent-blue);
+}
+
+/* Live Feed */
+.live-activity-feed {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.live-item {
+    background: var(--bg-primary);
+    border-radius: 12px;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border: 1px solid var(--glass-border);
+    animation: slideIn 0.3s ease;
+}
+
+.live-item-icon {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+}
+
+.live-item-info h4 {
+    font-size: 0.85rem;
+    margin-bottom: 2px;
+}
+
+.live-item-info span {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(20px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Responsive */
+@media (max-width: 1400px) {
+    .charts-grid-bi {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .chart-container-bi {
+        height: 350px;
+    }
+}
+
+@media (max-width: 900px) {
+    .charts-grid-bi {
+        grid-template-columns: 1fr;
+    }
+
+    .chart-container-bi.span-2 {
+        grid-column: span 1;
+    }
+
+    .chart-container-bi {
+        height: 300px;
+    }
+}

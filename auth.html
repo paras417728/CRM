@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus CRM | Authentication</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- CSS -->
+    <link rel="stylesheet" href="auth-style.css">
+</head>
+<body>
+    <div class="background-animation"></div>
+    
+    <button class="theme-toggle" id="theme-toggle" style="position: fixed; top: 20px; right: 20px; background: var(--glass-bg); border: 1px solid var(--glass-border); color: var(--text-primary); width: 45px; height: 45px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 1000; backdrop-filter: blur(10px);">
+        <i class="fas fa-moon"></i>
+    </button>
+    
+    <div class="auth-container">
+        <!-- Logo & Brand -->
+        <div class="brand">
+            <i class="fas fa-layer-group"></i>
+            <span>NexusCRM</span>
+        </div>
+
+        <div class="auth-card glass" id="auth-card">
+            <!-- Login Form -->
+            <div class="form-container sign-in" id="sign-in-form">
+                <div class="form-header">
+                    <h2>Welcome Back</h2>
+                    <p>Manage Customers Smarter</p>
+                </div>
+                
+                <form id="login-form">
+                    <div class="input-group">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" placeholder="Email Address" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" placeholder="Password" id="login-password" required>
+                        <i class="fas fa-eye-slash toggle-password" data-target="login-password"></i>
+                    </div>
+                    
+                    <div class="form-options">
+                        <label class="remember-me">
+                            <input type="checkbox">
+                            <span>Remember Me</span>
+                        </label>
+                        <a href="#" class="forgot-password">Forgot Password?</a>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary" id="login-btn">
+                        <span>Sign In</span>
+                        <div class="loader"></div>
+                    </button>
+                    
+                    <div class="divider">
+                        <span>Or continue with</span>
+                    </div>
+                    
+                    <div class="social-login">
+                        <button type="button" class="social-btn google">
+                            <i class="fab fa-google"></i>
+                        </button>
+                        <button type="button" class="social-btn github">
+                            <i class="fab fa-github"></i>
+                        </button>
+                        <button type="button" class="social-btn linkedin">
+                            <i class="fab fa-linkedin-in"></i>
+                        </button>
+                    </div>
+                </form>
+                
+                <p class="switch-form">
+                    Don't have an account? <a href="#" id="to-sign-up">Create Account</a>
+                </p>
+            </div>
+
+            <!-- Register Form -->
+            <div class="form-container sign-up hidden" id="sign-up-form">
+                <div class="form-header">
+                    <h2>Get Started</h2>
+                    <p>Unlock premium CRM features</p>
+                </div>
+                
+                <form id="register-form">
+                    <div class="input-grid">
+                        <div class="input-group">
+                            <i class="fas fa-user"></i>
+                            <input type="text" placeholder="Full Name" required>
+                        </div>
+                        <div class="input-group">
+                            <i class="fas fa-phone"></i>
+                            <input type="tel" placeholder="Phone Number" required>
+                        </div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" placeholder="Email Address" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <i class="fas fa-briefcase"></i>
+                        <select required>
+                            <option value="" disabled selected>Select Role</option>
+                            <option value="admin">Administrator</option>
+                            <option value="sales">Sales Representative</option>
+                            <option value="support">Support Agent</option>
+                        </select>
+                    </div>
+                    
+                    <div class="input-grid">
+                        <div class="input-group">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" placeholder="Password" id="reg-password" required>
+                            <i class="fas fa-eye-slash toggle-password" data-target="reg-password"></i>
+                        </div>
+                        <div class="input-group">
+                            <i class="fas fa-check-circle"></i>
+                            <input type="password" placeholder="Confirm" required>
+                        </div>
+                    </div>
+                    
+                    <label class="terms">
+                        <input type="checkbox" required>
+                        <span>I agree to the <a href="#">Terms & Conditions</a></span>
+                    </label>
+                    
+                    <button type="submit" class="btn-primary" id="register-btn">
+                        <span>Create Account</span>
+                        <div class="loader"></div>
+                    </button>
+                </form>
+                
+                <p class="switch-form">
+                    Already have an account? <a href="#" id="to-sign-in">Login Here</a>
+                </p>
+            </div>
+        </div>
+        
+        <!-- Back Link -->
+        <a href="index.html" class="back-to-dashboard">
+            <i class="fas fa-arrow-left"></i> Back to Dashboard Preview
+        </a>
+    </div>
+
+    <!-- Script -->
+    <script src="auth-script.js"></script>
+    <script>
+        // Inline theme toggle for auth page
+        const themeToggle = document.getElementById('theme-toggle');
+        const body = document.body;
+        const savedTheme = localStorage.getItem('nexus-theme');
+        
+        if (savedTheme === 'light') {
+            body.classList.add('light-theme');
+            themeToggle.querySelector('i').classList.replace('fa-moon', 'fa-sun');
+        }
+        
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('light-theme');
+            const isLight = body.classList.contains('light-theme');
+            const icon = themeToggle.querySelector('i');
+            
+            if (isLight) {
+                icon.classList.replace('fa-moon', 'fa-sun');
+                localStorage.setItem('nexus-theme', 'light');
+            } else {
+                icon.classList.replace('fa-sun', 'fa-moon');
+                localStorage.setItem('nexus-theme', 'dark');
+            }
+        });
+    </script>
+</body>
+</html>
